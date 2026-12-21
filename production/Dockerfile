@@ -51,6 +51,10 @@ RUN --mount=type=cache,target=/root/.cache/uv \
 # Fresh CSS from stage 1 replaces whatever output.css was in the repo
 COPY --from=css /src/static/css/output.css static/css/output.css
 
+# input.css is Tailwind source (it has @import "tailwindcss"), not something
+# browsers should load. Remove it so collectstatic doesn't try to process it.
+RUN rm -f static/css/input.css
+
 # collectstatic only needs settings to load, not a real DB or real secrets.
 # If it fails with UndefinedValueError, add that variable here.
 RUN SECRET_KEY=build-only-not-real \
