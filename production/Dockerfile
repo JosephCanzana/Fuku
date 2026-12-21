@@ -53,9 +53,12 @@ COPY --from=css /src/static/css/output.css static/css/output.css
 
 # collectstatic only needs settings to load, not a real DB or real secrets.
 # If it fails with UndefinedValueError, add that variable here.
-RUN SECRET_KEY=build-only-not-real DEBUG=False \
+RUN SECRET_KEY=build-only-not-real \
+    DEBUG=False \
+    ALLOWED_HOSTS=localhost \
+    POSTGRES_DB=build POSTGRES_USER=build POSTGRES_PASSWORD=build \
+    POSTGRES_HOST=localhost POSTGRES_PORT=5432 \
     /app/.venv/bin/python manage.py collectstatic --noinput
-
 
 # ---------- Stage 3: runtime ----------
 FROM python:3.13-slim AS runtime
