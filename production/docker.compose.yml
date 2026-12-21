@@ -1,3 +1,5 @@
+name: fuku
+
 services:
   web:
     build:
@@ -5,7 +7,7 @@ services:
       dockerfile: production/Dockerfile
     restart: unless-stopped
     ports:
-      - "127.0.0.1:8001:8000"
+      - "127.0.0.1:8091:8000"
     env_file: .env
     depends_on:
       db:
