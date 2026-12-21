@@ -9,6 +9,6 @@ dependencies = [
     "psycopg[binary]>=3.3.8",
     "python-decouple>=3.8",
     "google-genai",
-    "whitenoise>=6.x",
-    "gunicorn>=23.x",
+    "whitenoise>=6.12.0",
+    "gunicorn>=27.0.1",
 ]
