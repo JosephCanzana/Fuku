@@ -1,6 +1,28 @@
+# Secrets
+**/.env.*
+!**/.env.example
+
+# Python
 .venv/
 venv/
-.env
 __pycache__/
-**/__pycache__
+**/__pycache__/
+*.pyc
+
+# Local Tailwind binary
 theme/tailwindcss
+
+# Git / editor
+.git/
+.vscode/
+.idea/
+
+# Deployment files
+production/
+Dockerfile
+docker-compose*.yml
+
+# Local data
+db.sqlite3
+staticfiles/
+*.log
